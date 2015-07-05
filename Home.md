@@ -100,4 +100,10 @@ If you want it crawling again right once, please delete the cache.properties in 
 
 ## Can search engine crawls the ng-click link with AngularSEO Filter?
 
-Yes, but it should be should be surround with <a href=""></a>, the href link value can be '#' or just 'javascript:void(0)'. Because AngularSEO Filter will try to get the true link by clicking it. 
+Yes, but it should be surrounded with href link, the href link value can be '#' or just 'javascript:void(0)'. Because AngularSEO Filter will try to get the true link by clicking it. When generating the rendered static page, all links will be replaced with the true link by clicking test.
+
+e.g.
+```
+<a href="javascript:void(0)"><li ng-click="topicClick()">...</a>
+<a href="#" ng-click="topicClick()">...</a>
+```
