@@ -13,7 +13,31 @@ Download AngularSEO Filter and extract it. There are 2 ways to use it:
 1. Because I haven't add it to the global maven repositoy, so please import angular-seo project to your Eclipse and add angular-seo/angular-seo-filter to your project's dependencies.
 ![](http://angularseo.net/images/add_dependency.png)
 
-2. Or add the lib/*.jar to your web app/WEB-INF/lib. 
+2. Or add the libs/.jar to web-app/WEB-INF/lib. 
+
+3. Or add the libs/angular-seo-filter-1.0.jar to web-app/WEB-INF/lib and add the following maven dependencies to your Maven project:
+```
+	<dependency>
+		<groupId>org.seleniumhq.selenium</groupId>
+		<artifactId>selenium-java</artifactId>
+		<version>2.46.0</version>
+	</dependency>
+	<dependency>
+		<groupId>com.github.detro.ghostdriver</groupId>
+		<artifactId>phantomjsdriver</artifactId>
+		<version>1.0.1</version>
+	</dependency>
+	<dependency>
+		<groupId>org.slf4j</groupId>
+		<artifactId>slf4j-api</artifactId>
+		<version>1.7.12</version>
+	</dependency>
+	<dependency>
+		<groupId>commons-io</groupId>
+		<artifactId>commons-io</artifactId>
+		<version>2.4</version>
+	</dependency>
+```
 
 # Config Filter in web.xml
 The following is a sample:
@@ -68,10 +92,14 @@ The following is a sample:
 ```
 
 # Visit Your Site Once
-The embeded crawler will start to crawl the site to generate the static pages when receving the first request. So you need to vist the site once to trigger it. 
+The embed crawler will start to crawl the site when receiving the first request. So you need to vist the site once to trigger it. 
 
-After generating the first static pages snapshot, it won't crawl again before next schedule time. It dependents on cacheTimeout setting. 
+After generating the static pages snapshot, it won't crawl again before next schedule time. It dependents on cacheTimeout setting. 
 
 If you want it crawling again right once, please delete the cache.properties in the cache folder and restart the web server again.
 
-# FAQ
+# FAQs
+
+* Can search engine crawls the ng-click link with AngularSEO Filter?
+
+Yes, but it should be should be surround with <a href=""></a>, the href link value can be '#' or just 'javascript:void(0)'. Because AngularSEO Filter will try to get the true link by clicking it. 
