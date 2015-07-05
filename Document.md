@@ -1,12 +1,10 @@
-Welcome to the AngularSEO wiki!
-
 # Guide
 ## Install PhantomJS
 [PhantomJS](http://phantomjs.org/) is used as a headless browser to generate the static page.
 
 Please [download](http://phantomjs.org/download.html) it and extract the content to the web site server.
 
-# Add AngularSEO Filter to Project
+## Add AngularSEO Filter to Project
 
 Download AngularSEO Filter and extract it. There are 2 ways to use it:
 
@@ -39,7 +37,7 @@ Download AngularSEO Filter and extract it. There are 2 ways to use it:
 	</dependency>
 ```
 
-# Config Filter in web.xml
+## Config Filter in web.xml
 The following is a sample:
 ```
 <filter>
@@ -91,7 +89,7 @@ The following is a sample:
 </filter-mapping>
 ```
 
-# Visit Your Site Once
+## Visit Your Site Once
 The embed crawler will start to crawl the site when receiving the first request. So you need to vist the site once to trigger it. 
 
 After generating the static pages snapshot, it won't crawl again before next schedule time. It dependents on cacheTimeout setting. 
@@ -100,6 +98,6 @@ If you want it crawling again right once, please delete the cache.properties in 
 
 # FAQs
 
-* Can search engine crawls the ng-click link with AngularSEO Filter?
+## Can search engine crawls the ng-click link with AngularSEO Filter?
 
 Yes, but it should be should be surround with <a href=""></a>, the href link value can be '#' or just 'javascript:void(0)'. Because AngularSEO Filter will try to get the true link by clicking it. 
