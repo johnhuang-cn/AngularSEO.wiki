@@ -1,4 +1,19 @@
 Welcome to the AngularSEO wiki!
 
 # Guide
+## Install PhantomJS
+PhantomJS (http://phantomjs.org/) is used as a headless browser to generate the static page.
+
+Please go http://phantomjs.org/download.html to download it and extract the content to the web site server.
+
+# Add AngularSEO Filter to Project
+
+Download AngularSEO Filter and extract it. There are 2 ways to use it:
+
+1. Import angular-seo project to your Eclipse and add angular-seo/angular-seo-filter to your project's dependencies.
+image::http://angularseo.net/images/add_dependency.png[Dependency]
+
+2. Add the lib/*.jars to your web app/WEB-INF/lib. 
+
+
 # FAQ
